@@ -299,20 +299,13 @@ public static class FactoryBlockoutGenerator
         agent.baseOffset = 0f;
         agent.stoppingDistance = 1.25f;
 
-        GameObject body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        body.name = "Temporary Character Silhouette";
-        body.transform.SetParent(player.transform, false);
-        body.transform.localPosition = new Vector3(0, 0.92f, 0);
-        body.transform.localScale = new Vector3(0.7f, 0.92f, 0.7f);
-        body.GetComponent<MeshRenderer>().sharedMaterial = tealMat;
-        Object.DestroyImmediate(body.GetComponent<Collider>());
-        body.layer = 2;
-
         var controller = player.AddComponent<PointAndClickController>();
         SerializedObject serialized = new SerializedObject(controller);
         serialized.FindProperty("sceneCamera").objectReferenceValue = GameObject.Find("Main Camera").GetComponent<Camera>();
         serialized.FindProperty("agent").objectReferenceValue = agent;
         serialized.ApplyModifiedPropertiesWithoutUndo();
+        var goatPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/GoatFactoryWorker/Prefabs/GoatFactoryWorker.prefab");
+        if (goatPrefab != null) GoatPlayableCharacterInstaller.InstallOnPlayer(player, goatPrefab);
     }
 
     private static void CreateLightingAndCamera(Transform parent)

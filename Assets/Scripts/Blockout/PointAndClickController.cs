@@ -1,13 +1,14 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Prototype point-and-click movement and inspection for the factory blockout.
+/// Point-and-click movement and interaction for the factory.
 /// Left-click a walkable surface to move; click an interactable to approach it
-/// and inspect it. Right-click cancels the current command.
+/// and use it. Right-click cancels the current command.
 /// </summary>
 public sealed class PointAndClickController : MonoBehaviour
 {
@@ -17,25 +18,38 @@ public sealed class PointAndClickController : MonoBehaviour
     [SerializeField, Min(10f)] private float maxRayDistance = 250f;
     [SerializeField, Min(0.1f)] private float interactionRange = 1.35f;
     [SerializeField, Min(0.1f)] private float navMeshSampleDistance = 2.5f;
-    [SerializeField] private bool showPrototypeFeedback = true;
 
     private BlockoutInteractable pendingInteraction;
     private bool pendingMove;
     private bool manualMotion;
+    private bool traversingLink;
+    private bool cancelAfterLink;
+    private Coroutine linkTraversal;
     private Vector3 manualDestination;
     private Vector3 moveDestination;
-    private string currentFeedback = string.Empty;
-    private float feedbackUntil;
-    private GUIStyle feedbackStyle;
+    private ClickDestinationIndicator destinationIndicator;
 
     private void Awake()
     {
         if (sceneCamera == null) sceneCamera = Camera.main;
         if (agent == null) agent = GetComponent<NavMeshAgent>();
+        destinationIndicator = GetComponent<ClickDestinationIndicator>();
+        if (destinationIndicator == null)
+            destinationIndicator = gameObject.AddComponent<ClickDestinationIndicator>();
+        if (agent != null) agent.autoTraverseOffMeshLink = false;
     }
 
     private void Update()
     {
+        if (!traversingLink && agent != null && agent.isActiveAndEnabled &&
+            agent.isOnOffMeshLink)
+            linkTraversal = StartCoroutine(TraverseOffMeshLink());
+
+        if (traversingLink) return;
+
+        FactoryGame factoryGame = FactoryGame.Instance;
+        if ((factoryGame != null && factoryGame.PanelOpen) || QuestStorySystem.PanelOpen ||
+            FactoryAdventureSystem.PanelOpen || FactoryAdventureSystem.PointerOverInventory) return;
         bool rightClick = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
         bool leftClick = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 #if ENABLE_LEGACY_INPUT_MANAGER
@@ -43,7 +57,7 @@ public sealed class PointAndClickController : MonoBehaviour
         leftClick |= Input.GetMouseButtonDown(0);
 #endif
 
-        if (rightClick)
+        if (rightClick && (factoryGame == null || !factoryGame.RightHoldActive))
         {
             CancelCommand();
         }
@@ -64,10 +78,7 @@ public sealed class PointAndClickController : MonoBehaviour
     private void HandleClick()
     {
         if (sceneCamera == null || agent == null)
-        {
-            ShowFeedback("Kamera veya NavMesh Agent bağlı değil.", 4f);
             return;
-        }
 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
@@ -117,7 +128,6 @@ public sealed class PointAndClickController : MonoBehaviour
                 return;
             }
 
-            ShowFeedback("Orası yürünebilir bir alan değil.", 2.5f);
             return;
         }
 
@@ -131,14 +141,13 @@ public sealed class PointAndClickController : MonoBehaviour
             return;
         }
 
-        ShowFeedback("Yürümek için zemine, incelemek için bir nesneye tıkla.", 2.5f);
     }
 
     private bool TryResolveGroundPoint(Vector3 candidate, out Vector3 point)
     {
         point = candidate;
-        if (candidate.x < -9.4f || candidate.x > 9.4f ||
-            candidate.z < -8.6f || candidate.z > 8.6f)
+        if (candidate.x < -31.5f || candidate.x > 20.2f ||
+            candidate.z < -10f || candidate.z > 8.6f)
             return false;
 
         Vector3 groundCandidate = new Vector3(candidate.x, 0.02f, candidate.z);
@@ -162,7 +171,7 @@ public sealed class PointAndClickController : MonoBehaviour
 
         moveDestination = destination;
         pendingMove = true;
-        ShowFeedback("Hedefe yürüyor…", 60f);
+        destinationIndicator?.ShowAt(point);
     }
 
     private void MoveToInteractable(BlockoutInteractable interactable)
@@ -179,19 +188,11 @@ public sealed class PointAndClickController : MonoBehaviour
         if (!TrySetDestination(requestedPoint, out _)) return;
 
         pendingInteraction = interactable;
-        ShowFeedback("Yaklaşıyor: " + interactable.displayName, 60f);
     }
 
     private bool TrySetDestination(Vector3 requestedPoint, out Vector3 destination)
     {
         destination = requestedPoint;
-
-        if (agent != null && agent.isActiveAndEnabled && !agent.isOnNavMesh &&
-            NavMesh.SamplePosition(transform.position, out NavMeshHit startHit,
-                navMeshSampleDistance, agent.areaMask))
-        {
-            agent.Warp(startHit.position);
-        }
 
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh &&
             NavMesh.SamplePosition(requestedPoint, out NavMeshHit navHit,
@@ -240,6 +241,69 @@ public sealed class PointAndClickController : MonoBehaviour
         }
     }
 
+    private IEnumerator TraverseOffMeshLink()
+    {
+        traversingLink = true;
+        cancelAfterLink = false;
+
+        OffMeshLinkData linkData = agent.currentOffMeshLinkData;
+        Vector3 start = transform.position;
+        Vector3 end = linkData.endPos;
+        end.y = start.y;
+        float distance = Vector3.Distance(start, end);
+        float duration = Mathf.Clamp(distance / Mathf.Max(1.5f, agent.speed), 0.45f, 0.9f);
+        bool previousUpdatePosition = agent.updatePosition;
+        bool previousUpdateRotation = agent.updateRotation;
+        agent.updatePosition = false;
+        agent.updateRotation = false;
+
+        Vector3 direction = end - start;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+            while (Quaternion.Angle(transform.rotation, targetRotation) > 2f)
+            {
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation, targetRotation, 540f * Time.deltaTime);
+                yield return null;
+            }
+        }
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float eased = t * t * (3f - 2f * t);
+            Vector3 position = Vector3.Lerp(start, end, eased);
+            position.y += Mathf.Sin(t * Mathf.PI) * 0.055f;
+            transform.position = position;
+            agent.nextPosition = position;
+            yield return null;
+        }
+
+        transform.position = end;
+        agent.nextPosition = end;
+        agent.CompleteOffMeshLink();
+        agent.updatePosition = previousUpdatePosition;
+        agent.updateRotation = previousUpdateRotation;
+        agent.nextPosition = transform.position;
+        traversingLink = false;
+        linkTraversal = null;
+
+        if (cancelAfterLink)
+        {
+            pendingInteraction = null;
+            pendingMove = false;
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+        }
+    }
+
     private void CompleteInteractionIfClose()
     {
         if (pendingInteraction == null) return;
@@ -262,14 +326,14 @@ public sealed class PointAndClickController : MonoBehaviour
             {
                 if (agent.pathStatus == NavMeshPathStatus.PathInvalid)
                 {
-                    FailPendingInteraction("Nesneye giden yol geçersiz.");
+                    BeginManualMotion(requestedPoint);
                     return;
                 }
 
                 if (agent.pathStatus == NavMeshPathStatus.PathPartial &&
                     Vector3.Distance(agent.pathEndPosition, requestedPoint) > interactionRange)
                 {
-                    FailPendingInteraction("Nesneye ulaşmak için yol kapalı.");
+                    BeginManualMotion(requestedPoint);
                     return;
                 }
 
@@ -278,7 +342,7 @@ public sealed class PointAndClickController : MonoBehaviour
             }
             else if (Vector3.Distance(transform.position, requestedPoint) > interactionRange)
             {
-                FailPendingInteraction("Nesneye ulaşmak için yol bulunamadı.");
+                BeginManualMotion(requestedPoint);
                 return;
             }
         }
@@ -294,10 +358,6 @@ public sealed class PointAndClickController : MonoBehaviour
         }
 
         completedInteraction.Interact();
-        string observation = string.IsNullOrWhiteSpace(completedInteraction.observation)
-            ? "İncelendi."
-            : completedInteraction.observation;
-        ShowFeedback(completedInteraction.displayName + "\n" + observation, 6f);
     }
 
     private void CompleteMoveIfClose()
@@ -306,7 +366,6 @@ public sealed class PointAndClickController : MonoBehaviour
         {
             if (Vector3.Distance(transform.position, moveDestination) > 0.15f) return;
             pendingMove = false;
-            ShowFeedback("Ulaştın.", 1.5f);
             return;
         }
 
@@ -328,24 +387,15 @@ public sealed class PointAndClickController : MonoBehaviour
         if (distance > stopRange) return;
 
         pendingMove = false;
-        ShowFeedback("Ulaştın.", 1.5f);
-    }
-
-    private void FailPendingInteraction(string message)
-    {
-        pendingInteraction = null;
-        pendingMove = false;
-        manualMotion = false;
-        if (agent != null && agent.isOnNavMesh)
-        {
-            agent.isStopped = true;
-            agent.ResetPath();
-        }
-        ShowFeedback(message, 3f);
     }
 
     private void CancelCommand()
     {
+        if (traversingLink)
+        {
+            cancelAfterLink = true;
+            return;
+        }
         pendingInteraction = null;
         pendingMove = false;
         manualMotion = false;
@@ -354,42 +404,5 @@ public sealed class PointAndClickController : MonoBehaviour
             agent.isStopped = true;
             agent.ResetPath();
         }
-        ShowFeedback("Hareket iptal edildi.", 1.5f);
-    }
-
-    private void ShowFeedback(string message, float duration)
-    {
-        currentFeedback = message;
-        feedbackUntil = Time.unscaledTime + duration;
-    }
-
-    private void OnGUI()
-    {
-        if (!showPrototypeFeedback || string.IsNullOrEmpty(currentFeedback) ||
-            Time.unscaledTime > feedbackUntil)
-            return;
-
-        string message = currentFeedback;
-        const float width = 620f;
-        const float height = 82f;
-        Rect panel = new Rect(20f, Screen.height - height - 20f, width, height);
-
-        Color previousColor = GUI.color;
-        GUI.color = new Color(0.055f, 0.07f, 0.07f, 0.92f);
-        GUI.Box(panel, GUIContent.none);
-        GUI.color = new Color(0.94f, 0.91f, 0.82f, 1f);
-
-        if (feedbackStyle == null)
-        {
-            feedbackStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = 16,
-                wordWrap = true,
-                alignment = TextAnchor.MiddleLeft,
-                normal = { textColor = new Color(0.94f, 0.91f, 0.82f, 1f) }
-            };
-        }
-        GUI.Label(new Rect(panel.x + 16f, panel.y + 8f, panel.width - 32f, panel.height - 16f), message, feedbackStyle);
-        GUI.color = previousColor;
     }
 }

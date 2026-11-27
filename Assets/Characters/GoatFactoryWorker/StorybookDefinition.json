@@ -1,0 +1,539 @@
+{
+  "materials": [
+    {
+      "name": "SB_Fur",
+      "baseHex": "C6B99C",
+      "shadowHex": "93836F"
+    },
+    {
+      "name": "SB_Muzzle",
+      "baseHex": "D9CDB1",
+      "shadowHex": "A79981"
+    },
+    {
+      "name": "SB_Horn",
+      "baseHex": "C8AD7C",
+      "shadowHex": "897352"
+    },
+    {
+      "name": "SB_HornTip",
+      "baseHex": "665440",
+      "shadowHex": "493F34"
+    },
+    {
+      "name": "SB_Ear",
+      "baseHex": "B57D6A",
+      "shadowHex": "885B52"
+    },
+    {
+      "name": "SB_EyeWhite",
+      "baseHex": "EEE1BE",
+      "shadowHex": "C4B18F"
+    },
+    {
+      "name": "SB_Iris",
+      "baseHex": "A68A4C",
+      "shadowHex": "776337"
+    },
+    {
+      "name": "SB_Ink",
+      "baseHex": "292B2B",
+      "shadowHex": "292B2B"
+    },
+    {
+      "name": "SB_Nose",
+      "baseHex": "665348",
+      "shadowHex": "493E38"
+    },
+    {
+      "name": "SB_Beard",
+      "baseHex": "D1C3A2",
+      "shadowHex": "958771"
+    },
+    {
+      "name": "SB_Shirt",
+      "baseHex": "C3C6B2",
+      "shadowHex": "919E95"
+    },
+    {
+      "name": "SB_Cuff",
+      "baseHex": "D4D4BE",
+      "shadowHex": "A1AB9E"
+    },
+    {
+      "name": "SB_Vest",
+      "baseHex": "B8954F",
+      "shadowHex": "826B43"
+    },
+    {
+      "name": "SB_VestEdge",
+      "baseHex": "9B7B42",
+      "shadowHex": "705B38"
+    },
+    {
+      "name": "SB_Trouser",
+      "baseHex": "657B81",
+      "shadowHex": "465B63"
+    },
+    {
+      "name": "SB_TrouserPatch",
+      "baseHex": "809093",
+      "shadowHex": "5C7078"
+    },
+    {
+      "name": "SB_Leather",
+      "baseHex": "88664F",
+      "shadowHex": "604B3F"
+    },
+    {
+      "name": "SB_Belt",
+      "baseHex": "665143",
+      "shadowHex": "493D34"
+    },
+    {
+      "name": "SB_Shoe",
+      "baseHex": "62534B",
+      "shadowHex": "453D38"
+    },
+    {
+      "name": "SB_Sole",
+      "baseHex": "3E3E39",
+      "shadowHex": "2B302E"
+    },
+    {
+      "name": "SB_Brass",
+      "baseHex": "C1A465",
+      "shadowHex": "8E794F"
+    },
+    {
+      "name": "SB_Steel",
+      "baseHex": "99A6A0",
+      "shadowHex": "657775"
+    },
+    {
+      "name": "SB_Seam",
+      "baseHex": "544F40",
+      "shadowHex": "544F40"
+    },
+    {
+      "name": "SB_Paper",
+      "baseHex": "E5DEC9",
+      "shadowHex": "E5DEC9"
+    },
+    {
+      "name": "SB_GroundShadow",
+      "baseHex": "C6BEA9",
+      "shadowHex": "C6BEA9"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Trousers - continuous hips and legs",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Turned trouser hem L",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Knee crease L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Ankle fold L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Leather work shoe L",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Stitched sole L",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Boot lace L0",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Boot lace L1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Boot lace L2",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Toe cap seam L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Turned trouser hem R",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Knee crease R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Ankle fold R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Leather work shoe R",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Stitched sole R",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Boot lace R0",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Boot lace R1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Boot lace R2",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Toe cap seam R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Mended left knee",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Knee hand stitching",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Knee hand stitching.001",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Knee hand stitching.002",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Knee hand stitching.003",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Shirt and shoulders - continuous",
+      "outlineWidth": 0.0035
+    },
+    {
+      "name": "Mustard waistcoat - open V neck",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Waistcoat bound edge 0",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Waistcoat bound edge 1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn waistcoat button",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch.001",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn waistcoat button.001",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch.002",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch.003",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn waistcoat button.002",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch.004",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Button stitch.005",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Slanted welt pocket -1",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Pocket opening -1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Side tailoring seam -1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Slanted welt pocket 1",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Pocket opening 1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Side tailoring seam 1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Utility belt",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Brass buckle",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Buckle tongue",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Soft leather tool pouch",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Folded pouch flap",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Pouch brass rivet",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Pouch stitched edge",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Spanner handle",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Spanner jaw",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Enamel worker badge",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Badge numeral 1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Badge numeral 7",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Rolled sleeve L",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Sleeve fold L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Forearm and hand L",
+      "outlineWidth": 0.0032
+    },
+    {
+      "name": "Finger separation L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Finger separation L.001",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Rolled sleeve R",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Sleeve fold R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Forearm and hand R",
+      "outlineWidth": 0.0032
+    },
+    {
+      "name": "Finger separation R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Finger separation R.001",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Head neck and ears - continuous",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Soft triangular nose",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Nostril -1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Nostril 1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Philtrum",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Quiet crooked mouth",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Chin goatee",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Beard side tuft",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Beard ink",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Eye ivory L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Amber iris L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horizontal goat pupil L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Small eye catchlight L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Heavy upper eyelid L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Upper eyelid ink L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Lower eyelid L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Expressive eyebrow L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Eye ivory R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Amber iris R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horizontal goat pupil R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Small eye catchlight R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Heavy upper eyelid R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Upper eyelid ink R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Lower eyelid R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Expressive eyebrow R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Ear inset L",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring L0",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring L1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring L2",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Ear inset R",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring R0",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring R1",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Horn ring R2",
+      "outlineWidth": 0.0
+    },
+    {
+      "name": "Swept forehead lock",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Short pointed tail",
+      "outlineWidth": 0.004677363065309885
+    },
+    {
+      "name": "Collar L",
+      "outlineWidth": 0.0028
+    },
+    {
+      "name": "Collar R",
+      "outlineWidth": 0.0028
+    }
+  ]
+}

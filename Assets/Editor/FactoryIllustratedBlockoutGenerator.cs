@@ -15,7 +15,6 @@ public static class FactoryIllustratedBlockoutGenerator
         Path.Combine(Application.dataPath, "..", "Builds", "BlockoutPreviews"));
     private static Camera sceneCamera;
     private static Material floorMaterial;
-    private static Material characterMaterial;
     private static Material spriteOverlayMaterial;
     [MenuItem("Tools/Crew/Generate Illustrated Factory Blockout")]
     public static void Generate()
@@ -31,19 +30,21 @@ public static class FactoryIllustratedBlockoutGenerator
         var root = new GameObject("FACTORY • ILLUSTRATED 2.5D BLOCKOUT");
 
         floorMaterial = MakeMaterial("Blockout_IllustratedFloor", new Color(0.21f, 0.23f, 0.22f));
-        characterMaterial = MakeMaterial("Blockout_Player_Teal", new Color(0.20f, 0.57f, 0.53f));
         spriteOverlayMaterial = CreateSpriteOverlayMaterial();
         CreateFloor(root.transform);
         CreateStationPlatform(root.transform);
         CreateCameraAndLights(root.transform);
         CreateIllustratedRoom(root.transform);
         CreatePlayer(root.transform);
+        GoatPlayableCharacterInstaller.InstallFactoryInteractions(Object.FindFirstObjectByType<PointAndClickController>().gameObject);
+        QuestRoomBuilder.InstallFactoryQuestObjects(scene);
         CreateNavMesh(root.transform);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+        QuestRoomBuilder.EnsureWorkshopBuildScene();
         if (!Application.isBatchMode)
         {
             CaptureViews(sceneCamera);
@@ -51,7 +52,7 @@ public static class FactoryIllustratedBlockoutGenerator
         }
         Debug.Log("Illustrated blockout saved to " + ScenePath);
         if (!Application.isBatchMode)
-            EditorUtility.DisplayDialog("Illustrated Factory Blockout", "Finished. The scene combines an illustrated 2D factory backdrop with an isometric 3D player, five interactive prop blockouts, and a clear raised station bay. The original FactoryBlockout scene was left in place.", "OK");
+            EditorUtility.DisplayDialog("Illustrated Factory Blockout", "Finished. The scene combines an illustrated 2D factory backdrop with an isometric 3D player, five interactive prop blockouts, and a clear raised station bay.", "OK");
     }
 
     private static void CreateFloor(Transform parent)
@@ -107,7 +108,16 @@ public static class FactoryIllustratedBlockoutGenerator
 
     private static void CreateIllustratedRoom(Transform parent)
     {
-        CreateWallPlane(parent);
+        Material wallMaterial = MakeMaterial("Blockout_Walls", new Color(0.26f, 0.29f, 0.29f));
+        CreateBlock(parent, "Back Wall", new Vector3(0f, 2.575f, 8.95f),
+            new Vector3(19.4f, 5.15f, 0.3f), wallMaterial);
+        // Keep the east wall open at the workshop connection so the player can walk through.
+        CreateBlock(parent, "East Wall • south section", new Vector3(9.7f, 2.575f, -6.475f),
+            new Vector3(0.3f, 5.15f, 4.95f), wallMaterial);
+        CreateBlock(parent, "East Wall • north section", new Vector3(9.7f, 2.575f, 3.775f),
+            new Vector3(0.3f, 5.15f, 10.35f), wallMaterial);
+        CreateBlock(parent, "East Wall • opening lintel", new Vector3(9.7f, 4.05f, -2.7f),
+            new Vector3(0.3f, 2.2f, 2.6f), wallMaterial);
         Material frame = MakeMaterial("Blockout_Prop_Frame", new Color(0.10f, 0.14f, 0.15f));
         Material metal = MakeMaterial("Blockout_Prop_Metal", new Color(0.34f, 0.39f, 0.37f));
         Material inset = MakeMaterial("Blockout_Prop_Inset", new Color(0.21f, 0.27f, 0.27f));
@@ -115,7 +125,7 @@ public static class FactoryIllustratedBlockoutGenerator
         Material paper = MakeMaterial("Blockout_Prop_Paper", new Color(0.77f, 0.71f, 0.56f));
         Material violet = MakeMaterial("Blockout_Prop_Anomaly", new Color(0.53f, 0.31f, 0.70f));
 
-        // Interactive props are small real-time 3D blockouts; the room art stays 2D.
+        // Interactive props remain real-time 3D blockouts; wall art can be added later.
         CreateInteractableBlockout(parent, "3D • Worker locker", "Locker",
             new Vector3(-7.8f, 0.16f, 7.25f), new Vector3(-7.8f, 0.16f, 5.7f),
             new Vector3(1.7f, 2.9f, 0.8f), "Worker locker", "The locker is shut, but the handle has fresh marks.", frame, metal, inset, amber, paper, violet);
@@ -209,15 +219,6 @@ public static class FactoryIllustratedBlockoutGenerator
         part.GetComponent<MeshRenderer>().sharedMaterial = material;
         Object.DestroyImmediate(part.GetComponent<Collider>());
     }
-    private static void CreateWallPlane(Transform parent)
-    {
-        // Mount the illustrated wall vertically along the floor's long back edge.
-        var wall = CreateSpriteObject("2D ART • full rear factory wall", "RearWall", parent,
-            new Vector3(0f, 0f, 8.95f), 19.4f, 5.15f, false);
-        wall.transform.rotation = Quaternion.identity;
-        wall.GetComponent<SpriteRenderer>().sortingOrder = -100;
-    }
-
     private static Material CreateSpriteOverlayMaterial()
     {
         string path = "Assets/Blockout/Materials/Blockout_SpriteOverlay.mat";
@@ -296,20 +297,13 @@ public static class FactoryIllustratedBlockoutGenerator
         agent.baseOffset = 0f;
         agent.stoppingDistance = 1.15f;
 
-        var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        body.name = "Temporary 3D character silhouette";
-        body.transform.SetParent(player.transform, false);
-        body.transform.localPosition = new Vector3(0f, 0.91f, 0f);
-        body.transform.localScale = new Vector3(0.66f, 0.91f, 0.66f);
-        body.GetComponent<MeshRenderer>().sharedMaterial = characterMaterial;
-        Object.DestroyImmediate(body.GetComponent<Collider>());
-        body.layer = 2;
-
         var controller = player.AddComponent<PointAndClickController>();
         var serialized = new SerializedObject(controller);
         serialized.FindProperty("sceneCamera").objectReferenceValue = sceneCamera;
         serialized.FindProperty("agent").objectReferenceValue = agent;
         serialized.ApplyModifiedPropertiesWithoutUndo();
+        var goatPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/GoatFactoryWorker/Prefabs/GoatFactoryWorker.prefab");
+        if (goatPrefab != null) GoatPlayableCharacterInstaller.InstallOnPlayer(player, goatPrefab);
     }
 
     private static void CreateNavMesh(Transform parent)
@@ -343,13 +337,13 @@ public static class FactoryIllustratedBlockoutGenerator
         cameraObject.transform.SetParent(parent, false);
         sceneCamera = cameraObject.AddComponent<Camera>();
         sceneCamera.orthographic = true;
-        sceneCamera.orthographicSize = 11f;
+        sceneCamera.orthographicSize = 14.6f;
         sceneCamera.nearClipPlane = 0.1f;
         sceneCamera.farClipPlane = 100f;
         sceneCamera.clearFlags = CameraClearFlags.SolidColor;
         sceneCamera.backgroundColor = new Color(0.09f, 0.11f, 0.11f);
-        cameraObject.transform.position = new Vector3(-22f, 28.2f, -22f);
-        cameraObject.transform.rotation = Quaternion.LookRotation(new Vector3(0f, 4.5f, 0f) - cameraObject.transform.position, Vector3.up);
+        cameraObject.transform.position = new Vector3(-16f, 28.2f, -22.35f);
+        cameraObject.transform.rotation = Quaternion.LookRotation(new Vector3(5f, 4.5f, -0.35f) - cameraObject.transform.position, Vector3.up);
     }
 
     private static Material MakeMaterial(string name, Color color)
@@ -374,7 +368,7 @@ public static class FactoryIllustratedBlockoutGenerator
     }
     private static void CreateArtwork()
     {
-        CreateWallArtwork();
+        // RearWall.png and RightWall.png are painted externally; preserve them when rebuilding.
         CreateFloorArtwork();
         CreateDeskArtwork();
         CreateLockerArtwork();

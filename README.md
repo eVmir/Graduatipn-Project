@@ -11,11 +11,11 @@ Open the repository root in Unity Hub. On first open, Unity resolves the package
 
 ## Scenes
 
-- `Assets/Scenes/FactoryIllustratedBlockout.unity` — illustrated 2.5D factory prototype; this is the recommended scene to open first.
-- `Assets/Scenes/FactoryBlockout.unity` — 3D factory blockout.
+- `Assets/Scenes/FactoryIllustratedBlockout.unity` — illustrated 2.5D factory prototype with the playable goat, point-and-click movement, and factory interactions; this is the current build scene.
+- `Assets/Scenes/WorkshopQuestRoom.unity` — connected workshop quest room prototype.
 - `Assets/Scenes/SampleScene.unity` — original Unity sample scene.
 
-The current Build Settings scene list contains `SampleScene`. Add the scene you want to build from **File > Build Profiles** before making a player build.
+The Build Settings scene list currently contains `FactoryIllustratedBlockout`. Open either prototype scene directly in Unity to work on it. Add other scenes to **File > Build Profiles** if you want them included in a player build.
 
 ## Controls
 
@@ -25,7 +25,7 @@ The current Build Settings scene list contains `SampleScene`. Add the scene you 
 
 ## Blockout generators
 
-In Unity, use **Tools > Crew > Generate Factory Blockout** or **Tools > Crew > Generate Illustrated Factory Blockout**. Each generator saves its corresponding scene under `Assets/Scenes/`, keeps baked NavMesh data in `Assets/Blockout/NavMeshes/`, and writes preview images to `Builds/BlockoutPreviews/` (ignored by Git). Running a generator replaces that generator's scene.
+In Unity, use **Tools > Crew > Generate Factory Blockout** or **Tools > Crew > Generate Illustrated Factory Blockout**. The illustrated generator also installs the playable character and factory quest objects. Generators save scenes under `Assets/Scenes/`, keep baked NavMesh data in `Assets/Blockout/NavMeshes/`, and write preview images to `Builds/BlockoutPreviews/` (ignored by Git). Running a generator replaces its generated scene.
 
 ## Team workflow
 

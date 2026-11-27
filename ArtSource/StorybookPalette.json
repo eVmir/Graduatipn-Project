@@ -1,0 +1,127 @@
+{
+  "SB_Fur": {
+    "base": "C6B99C",
+    "shadow": "93836F",
+    "outline": 0.0038
+  },
+  "SB_Muzzle": {
+    "base": "D9CDB1",
+    "shadow": "A79981",
+    "outline": 0.0038
+  },
+  "SB_Horn": {
+    "base": "C8AD7C",
+    "shadow": "897352",
+    "outline": 0.0038
+  },
+  "SB_HornTip": {
+    "base": "665440",
+    "shadow": "493F34",
+    "outline": 0.0038
+  },
+  "SB_Ear": {
+    "base": "B57D6A",
+    "shadow": "885B52",
+    "outline": 0.0038
+  },
+  "SB_EyeWhite": {
+    "base": "EEE1BE",
+    "shadow": "C4B18F",
+    "outline": 0.0038
+  },
+  "SB_Iris": {
+    "base": "A68A4C",
+    "shadow": "776337",
+    "outline": 0.0038
+  },
+  "SB_Ink": {
+    "base": "292B2B",
+    "shadow": "292B2B",
+    "outline": 0
+  },
+  "SB_Nose": {
+    "base": "665348",
+    "shadow": "493E38",
+    "outline": 0.0038
+  },
+  "SB_Beard": {
+    "base": "D1C3A2",
+    "shadow": "958771",
+    "outline": 0.0038
+  },
+  "SB_Shirt": {
+    "base": "C3C6B2",
+    "shadow": "919E95",
+    "outline": 0.0038
+  },
+  "SB_Cuff": {
+    "base": "D4D4BE",
+    "shadow": "A1AB9E",
+    "outline": 0.0038
+  },
+  "SB_Vest": {
+    "base": "B8954F",
+    "shadow": "826B43",
+    "outline": 0.0038
+  },
+  "SB_VestEdge": {
+    "base": "9B7B42",
+    "shadow": "705B38",
+    "outline": 0.0038
+  },
+  "SB_Trouser": {
+    "base": "657B81",
+    "shadow": "465B63",
+    "outline": 0.0038
+  },
+  "SB_TrouserPatch": {
+    "base": "809093",
+    "shadow": "5C7078",
+    "outline": 0.0038
+  },
+  "SB_Leather": {
+    "base": "88664F",
+    "shadow": "604B3F",
+    "outline": 0.0038
+  },
+  "SB_Belt": {
+    "base": "665143",
+    "shadow": "493D34",
+    "outline": 0.0038
+  },
+  "SB_Shoe": {
+    "base": "62534B",
+    "shadow": "453D38",
+    "outline": 0.0038
+  },
+  "SB_Sole": {
+    "base": "3E3E39",
+    "shadow": "2B302E",
+    "outline": 0.0038
+  },
+  "SB_Brass": {
+    "base": "C1A465",
+    "shadow": "8E794F",
+    "outline": 0.0038
+  },
+  "SB_Steel": {
+    "base": "99A6A0",
+    "shadow": "657775",
+    "outline": 0.0038
+  },
+  "SB_Seam": {
+    "base": "544F40",
+    "shadow": "544F40",
+    "outline": 0
+  },
+  "SB_Paper": {
+    "base": "E5DEC9",
+    "shadow": "E5DEC9",
+    "outline": 0
+  },
+  "SB_GroundShadow": {
+    "base": "C6BEA9",
+    "shadow": "C6BEA9",
+    "outline": 0
+  }
+}

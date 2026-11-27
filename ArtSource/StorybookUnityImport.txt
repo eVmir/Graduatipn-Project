@@ -1,0 +1,1 @@
+Goat worker imported and prefab created. Height=2,150 m; base triangles=155196; renderers=23; masked contour vertices=930; shader errors=0; rig=none (static pose).
